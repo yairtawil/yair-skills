@@ -34,8 +34,8 @@ If nothing ticket-shaped is there, don't guess from the slug — ask the develop
 
 Use the Atlassian MCP connector (Jira):
 
-1. `getAccessibleAtlassianResources` → the `cloudId` of the 8fig site. Do this once per session.
-2. `getJiraIssue(cloudId, issueIdOrKey: "<KEY>")`. Read the summary, description, **comments**, acceptance criteria and the issue's parent/epic and linked issues. On 8fig tickets the real requirements often land in the comments, not the description. Follow any linked Confluence page, doc or attachment the ticket relies on. If the issue is a sub-task, read its parent too, for the bigger picture.
+1. The site is `bizcap.atlassian.net` (project `DEV` = "bizcap.tech Dev"). Pass that hostname as `cloudId`, no lookup needed. Only if it's refused, call `getAccessibleAtlassianResources` for the id.
+2. `getJiraIssue(cloudId: "bizcap.atlassian.net", issueIdOrKey: "<KEY>", view: "evidence")`. The evidence view includes the comments (up to 20) and the issue links; if the comment total is over 20, page the rest with `listJiraIssueComments`. Read the summary, description, **comments**, acceptance criteria and the issue's parent/epic and linked issues. On 8fig tickets the real requirements often land in the comments, not the description. Follow any linked Confluence page, doc or attachment the ticket relies on. If the issue is a sub-task, read its parent too, for the bigger picture.
 
 If the Atlassian connector isn't connected, say so (the developer adds it as a connector and signs in) and ask them to paste the ticket body rather than stalling.
 
